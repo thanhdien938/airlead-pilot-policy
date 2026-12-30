@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wMDayMQ4neP0dClyZQWaVCo78waaD2oEbcQjgCJqHtY='; style-src 'sha256-e+BF1ATJsY/WdaebCd0FgTUEfNIBhyVZ+HN1QUumsF4='; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>AirLead: returning to the app</title>
+<style>
+body{margin:0;font:22px/1.5 "Segoe UI",Arial,sans-serif;color:#1c2430;background:#f4f6fa}
+main{max-width:760px;margin:80px auto;background:#fff;border-radius:14px;padding:40px 56px}
+.vi{color:#6b7686;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<p>Returning to AirLead on this computer&hellip;</p>
+<p class="vi">Đang quay về AirLead trên máy này&hellip;</p>
+<noscript><p>This page needs JavaScript to return to the app.</p></noscript>
+</main>
+<script>
+(function () {
+  "use strict";
+  var TARGET = "http://localhost:17995/callback";
+  var KEYS = ["code", "state", "error"];
+  var incoming = new URLSearchParams(window.location.search);
+  var outgoing = new URLSearchParams();
+  for (var i = 0; i < KEYS.length; i++) {
+    var all = incoming.getAll(KEYS[i]);
+    if (all.length === 1 && all[0].length > 0 && all[0].length <= 2048) {
+      outgoing.set(KEYS[i], all[0]);
+    }
+  }
+  var query = outgoing.toString();
+  window.location.replace(TARGET + (query ? "?" + query : ""));
+})();
+</script>
+</body>
+</html>
